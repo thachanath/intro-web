@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black;">
+
+    <h1 style="color: aqua;">In troduction about me</h1>
+    <hr>
+    <center>
+    <h2 style="color: aliceblue" id="name"></h2>
+    <br>
+    <br>
+    <p style="color: aliceblue;" id="age"></p>
+    <br>
+    <br>
+    <h3 style="color: aliceblue;" id="hobby"></h3>
+    <br>
+    <img src="https://static.zawya.com/view/acePublic/alias/contentid/Y2UzMzkwNWUtYWRlOC00/0/badminton-tha-open.jpeg?f=3%3A2" alt="">
+    <hr>
+    <h3 style="color: aliceblue;" id="like"></h3>
+    <br>
+    <img src="https://i0.wp.com/theawkwardtraveller.com/wp-content/uploads/2024/12/Generic-Image-Size-2024-12-07T230103.871.png?resize=500%2C375&ssl=1" alt="">
+    <hr>
+    </center>
+    <script>
+        fetch('http://localhost:3000/me').then(res =>{
+            const response = res.json();
+            return response;
+        }).then(data=>{
+            const name = document.getElementById('name');
+            name.innerText = data.name;
+            const age = document.getElementById('age');
+            age.innerText = data.age;
+            const hobby = document.getElementById('hobby');
+            hobby.innerText = data.hobby;
+            const like = document.getElementById('like');
+            like.innerText = data.like;
+        })
+    </script>
+</body>
+</html>
